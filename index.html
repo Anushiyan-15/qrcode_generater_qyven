@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Create a custom QR code for text, links and images with QYVEN.">
+  <title>QR Studio — QYVEN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="QYVEN home">
+        <img src="qyven-logo.jpg" alt="QYVEN" class="brand-logo" width="1024" height="405">
+      </a>
+      <div class="top-note" aria-hidden="true">
+        <span>KNOWLEDGE</span>
+        <span class="dot">·</span>
+        <span>VISION</span>
+        <span class="dot">·</span>
+        <span>EXCELLENCE</span>
+        <span class="dot">·</span>
+        <span>GROWTH</span>
+      </div>
+      <a class="header-link" href="#studio">Studio <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> QR CODE STUDIO <span class="eyebrow-line" aria-hidden="true"></span> FREE · PRIVATE · IN YOUR BROWSER</p>
+      <h1>Make your next<br><span>scan worth it.</span></h1>
+      <p class="intro-copy">Turn a thought, a link, or an image into a QR code people can actually use.</p>
+    </section>
+
+    <section class="studio" id="studio" aria-label="QR code generator">
+      <div class="editor-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step-label">01 / YOUR CONTENT</p>
+            <h2>What are we sharing?</h2>
+          </div>
+          <span class="tiny-stamp">INPUT</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="QR content type">
+          <button class="tab active" role="tab" aria-selected="true" data-mode="text">Text / link</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="image">Image</button>
+        </div>
+
+        <div id="textPane" class="input-pane">
+          <label class="field-label" for="contentInput">PASTE TEXT OR A URL</label>
+          <textarea id="contentInput" rows="4" placeholder="Paste text or a URL here" spellcheck="false">https://qyven.com</textarea>
+          <div class="field-foot">
+            <span>Works with any text or web address</span>
+            <span id="charCount">17 / 2,900</span>
+          </div>
+        </div>
+
+        <div id="imagePane" class="input-pane hidden">
+          <label class="field-label" for="imageUrl">IMAGE LINK</label>
+          <input id="imageUrl" type="url" placeholder="https://example.com/photo.jpg">
+          <div class="or-divider"><span>OR UPLOAD AN IMAGE</span></div>
+          <label class="upload-box" for="imageFile">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span>
+              <strong>Choose an image</strong>
+              <small>JPG, PNG, WebP · max 5 MB</small>
+            </span>
+            <span id="fileName" class="file-name">Browse</span>
+          </label>
+          <input id="imageFile" type="file" accept="image/*" hidden>
+          <p class="helper-note">Image uploads are embedded in the QR. Large photos exceed QR capacity—use a hosted image link instead for a reliable scan.</p>
+        </div>
+
+        <div class="section-rule"></div>
+
+        <div class="panel-heading compact">
+          <div>
+            <p class="step-label">02 / THE LOOK</p>
+            <h2>Make it yours.</h2>
+          </div>
+        </div>
+
+        <div class="color-row">
+          <label class="color-control">
+            <span>Dots</span>
+            <span class="color-picker-wrap">
+              <input id="fgColor" type="color" value="#000000" aria-label="QR foreground color">
+              <code id="fgHex">#000000</code>
+            </span>
+          </label>
+          <button id="swapColors" class="swap-button" type="button" aria-label="Swap colors">⇄</button>
+          <label class="color-control">
+            <span>Background</span>
+            <span class="color-picker-wrap">
+              <input id="bgColor" type="color" value="#ffffff" aria-label="QR background color">
+              <code id="bgHex">#FFFFFF</code>
+            </span>
+          </label>
+        </div>
+
+        <p id="contrastNote" class="contrast-note">● High contrast · ready to scan</p>
+
+        <label class="field-label style-label">MODULE STYLE</label>
+        <div class="style-options">
+          <button class="style-choice selected" data-style="square" type="button">
+            <span class="style-icon square-icon" aria-hidden="true">▦</span>Square
+          </button>
+          <button class="style-choice" data-style="rounded" type="button">
+            <span class="style-icon rounded-icon" aria-hidden="true">▢</span>Rounded
+          </button>
+          <button class="style-choice" data-style="dots" type="button">
+            <span class="style-icon dots-icon" aria-hidden="true">⠿</span>Dotted
+          </button>
+          <button class="style-choice" data-style="classy" type="button">
+            <span class="style-icon" aria-hidden="true">◆</span>Classy
+          </button>
+          <button class="style-choice" data-style="classy-rounded" type="button">
+            <span class="style-icon" aria-hidden="true">◈</span>Fluid
+          </button>
+          <button class="style-choice" data-style="extra-rounded" type="button">
+            <span class="style-icon" aria-hidden="true">●</span>Soft
+          </button>
+        </div>
+
+        <label class="field-label style-label">CORNER EYE STYLE</label>
+        <div class="corner-options">
+          <button class="corner-choice selected" data-corner="square" type="button">
+            <span class="style-icon" aria-hidden="true">■</span>Square
+          </button>
+          <button class="corner-choice" data-corner="extra-rounded" type="button">
+            <span class="style-icon" aria-hidden="true">▢</span>Rounded
+          </button>
+          <button class="corner-choice" data-corner="dot" type="button">
+            <span class="style-icon" aria-hidden="true">●</span>Circle
+          </button>
+        </div>
+
+        <details class="logo-details">
+          <summary><span>＋</span> Add a center logo <span class="optional">OPTIONAL</span></summary>
+          <div class="logo-content">
+            <label class="upload-box logo-upload" for="logoFile">
+              <span class="upload-icon" aria-hidden="true">✳</span>
+              <span>
+                <strong id="logoName">Choose a logo or image</strong>
+                <small>Transparent PNG works best</small>
+              </span>
+              <span class="file-name">Browse</span>
+            </label>
+            <input id="logoFile" type="file" accept="image/*" hidden>
+            <button id="removeLogo" class="text-button hidden" type="button">Remove logo</button>
+            <p class="helper-note">Logo size is kept small so the QR remains scannable.</p>
+          </div>
+        </details>
+
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+      </div>
+
+      <aside class="preview-panel">
+        <div class="preview-top">
+          <span class="step-label">03 / LIVE PREVIEW</span>
+          <span class="preview-pulse"><i aria-hidden="true"></i> UPDATING LIVE</span>
+        </div>
+
+        <div class="qr-stage">
+          <div class="qr-paper">
+            <div id="qrCanvas" aria-label="Generated QR code preview"></div>
+          </div>
+          <div class="scan-corners" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <p id="previewCaption" class="preview-caption">Your QR preview appears here.</p>
+
+        <div class="download-actions">
+          <button id="downloadPng" class="download-primary" type="button">
+            ↓ <span>Download PNG</span>
+            <small>BEST FOR SHARING</small>
+          </button>
+          <button id="downloadSvg" class="download-secondary" type="button">
+            SVG <small>VECTOR</small>
+          </button>
+        </div>
+
+        <p class="privacy-note"><span aria-hidden="true">◈</span> Your content stays in this browser. Nothing is uploaded.</p>
+      </aside>
+    </section>
+
+    <footer class="page-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="qyven-logo.jpg" alt="QYVEN" class="footer-logo" width="1024" height="405">
+          <p class="footer-motto">KNOWLEDGE · VISION · EXCELLENCE · GROWTH</p>
+        </div>
+        <div class="footer-meta">
+          <span>Made for the curious. Powered by <a href="https://github.com/kozakdenys/qr-code-styling" target="_blank" rel="noreferrer">qr-code-styling</a>.</span>
+          <span class="footer-tagline">OFFICIAL QR STUDIO</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
